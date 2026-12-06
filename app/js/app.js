@@ -6604,6 +6604,7 @@ setTimeout(() => { updCheck(false).then(() => { if (updAvail() && S.view === "in
 function isOwnerLic() { const c = licLS("sm-lic") || {}, L = (settings().licence || {}); return !memberNow() && L.key && c.key === L.key && c.status === "active" && c.plan === "owner"; }
 function loState() { return S.lo || (S.lo = { months: "12", biz: "1", send: true, made: null, list: null }); }
 function ownerToolsCard() {
+  return ""; /* key making moved to the Licence Hub (owner PC); in-app maker switched off */
   if (!isOwnerLic()) return "";
   const o = loState();
   return '<div class="card stack" id="loCard"><h3>Make a licence key</h3><p class="hint" style="margin:0">For a customer who paid you another way, a friend, or a free extension. Only your owner key can do this.</p>' +
